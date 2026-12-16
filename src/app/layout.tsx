@@ -18,6 +18,7 @@ export const metadata: Metadata = {
   title: { default: `${SITE_PAGES["/"].title} | ${SITE_NAME}`, template: `%s | ${SITE_NAME}` },
   description: SITE_PAGES["/"].description,
   applicationName: SITE_NAME,
+  verification: { google: "6XVuxf-fpxwQMoI0BLn6HecBqeKTE06A8cWpGfv2kos" },
 };
 
 export default function RootLayout({
