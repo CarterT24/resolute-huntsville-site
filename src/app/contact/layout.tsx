@@ -1,4 +1,5 @@
-export const metadata = { title: "Contact", description: "Schedule a consultation for a custom home, remodel, or addition in Huntsville, AL." };
+import { pageMetadata } from "@/lib/site-seo";
+export const metadata = pageMetadata("/contact");
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return children;

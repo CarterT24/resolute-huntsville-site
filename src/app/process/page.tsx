@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/site-seo";
 import { PageHero, SiteShell } from "@/components/site-shell";
 
 const steps = [
@@ -30,4 +31,4 @@ export default function ProcessPage() {
   );
 }
 
-export const metadata = { title: "Our Building Process", description: "How Resolute Homes takes a project from discovery and planning through build and delivery." };
+export const metadata = pageMetadata("/process");

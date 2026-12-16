@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_NAME, SITE_PAGES, SITE_URL } from "@/lib/site-seo";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -13,8 +14,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: { default: "Custom Home Builder in Huntsville, AL | Resolute Homes", template: "%s | Resolute Homes" },
-  description: "Resolute Homes builds custom homes and handles remodels and additions in Huntsville, Madison, and North Alabama.",
+  metadataBase: new URL(SITE_URL),
+  title: { default: `${SITE_PAGES["/"].title} | ${SITE_NAME}`, template: `%s | ${SITE_NAME}` },
+  description: SITE_PAGES["/"].description,
+  applicationName: SITE_NAME,
 };
 
 export default function RootLayout({

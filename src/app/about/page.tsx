@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/site-seo";
 import { PageHero, SiteShell } from "@/components/site-shell";
 
 export default function AboutPage() {
@@ -50,4 +51,4 @@ export default function AboutPage() {
   );
 }
 
-export const metadata = { title: "About", description: "Resolute Homes is a custom home builder and remodeler serving Huntsville, Alabama." };
+export const metadata = pageMetadata("/about");

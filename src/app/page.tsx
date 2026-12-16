@@ -1,6 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { SiteShell } from "@/components/site-shell";
+import { businessStructuredData, pageMetadata } from "@/lib/site-seo";
+
+export const metadata = pageMetadata("/");
 
 const services = [
   {
@@ -49,6 +52,10 @@ const processSteps = [
 export default function Home() {
   return (
     <SiteShell>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(businessStructuredData).replace(/</g, "\\u003c") }}
+      />
       <main className="bg-[#f7f2ea]">
         <section className="relative isolate overflow-hidden border-b border-black/5 bg-[#f3ede3]">
           <div className="absolute inset-0">
@@ -79,7 +86,7 @@ export default function Home() {
                   Schedule a Consultation
                 </Link>
                 <Link
-                  href="/custom-homes"
+                  href="/projects"
                   className="inline-flex items-center justify-center rounded-full border border-white/30 px-7 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
                 >
                   Explore Our Work

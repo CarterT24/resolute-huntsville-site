@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/site-seo";
 import { PageHero, SiteShell } from "@/components/site-shell";
 
 export default function RemodelsPage() {
@@ -34,4 +35,4 @@ export default function RemodelsPage() {
   );
 }
 
-export const metadata = { title: "Home Remodels & Additions in Huntsville, AL", description: "Kitchen remodels, bathroom remodels, whole-home renovations, and additions in Huntsville and Madison." };
+export const metadata = pageMetadata("/remodels-additions");

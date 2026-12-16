@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/site-seo";
 import Image from "next/image";
 import { PageHero, SiteShell } from "@/components/site-shell";
 
@@ -64,4 +65,4 @@ export default function CustomHomesPage() {
   );
 }
 
-export const metadata = { title: "Custom Homes in Huntsville, AL", description: "Custom homes designed and built around the way you live, in Huntsville, Madison, and North Alabama." };
+export const metadata = pageMetadata("/custom-homes");

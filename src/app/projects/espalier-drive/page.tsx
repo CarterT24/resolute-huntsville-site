@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/site-seo";
 import Image from "next/image";
 import { PageHero, SiteShell } from "@/components/site-shell";
 
@@ -59,4 +60,4 @@ export default function EspalierDrivePage() {
   );
 }
 
-export const metadata = { title: "Espalier Drive Project", description: "A custom home by Resolute Homes: exterior, kitchen, and bath photos." };
+export const metadata = pageMetadata("/projects/espalier-drive");

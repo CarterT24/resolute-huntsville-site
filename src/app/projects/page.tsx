@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/site-seo";
 import Image from "next/image";
 import Link from "next/link";
 import { PageHero, SiteShell } from "@/components/site-shell";
@@ -53,4 +54,4 @@ export default function ProjectsPage() {
   );
 }
 
-export const metadata = { title: "Projects", description: "Custom homes and remodels built by Resolute Homes." };
+export const metadata = pageMetadata("/projects");

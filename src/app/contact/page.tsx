@@ -2,6 +2,7 @@
 
 import { PageHero, SiteShell } from "@/components/site-shell";
 import { useState } from "react";
+import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_DISPLAY } from "@/lib/site-seo";
 
 export default function ContactPage() {
   const [form, setForm] = useState({
@@ -117,11 +118,11 @@ export default function ContactPage() {
               <div className="mt-5 space-y-3">
                 <div className="rounded-2xl border border-[#eadfce] bg-white px-5 py-4">
                   <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8c6a43]">Email</p>
-                  <p className="mt-1.5 text-sm text-[#1f1a17] font-medium">resolutehomeshsv@gmail.com</p>
+                  <p className="mt-1.5 text-sm text-[#1f1a17] font-medium"><a href={`mailto:${CONTACT_EMAIL}`} className="hover:underline focus-visible:underline">{CONTACT_EMAIL}</a></p>
                 </div>
                 <div className="rounded-2xl border border-[#eadfce] bg-white px-5 py-4">
                   <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8c6a43]">Phone</p>
-                  <p className="mt-1.5 text-sm text-[#1f1a17] font-medium">(256) 384-5652</p>
+                  <p className="mt-1.5 text-sm text-[#1f1a17] font-medium"><a href={`tel:${CONTACT_PHONE}`} className="hover:underline focus-visible:underline">{CONTACT_PHONE_DISPLAY}</a></p>
                 </div>
               </div>
             </section>

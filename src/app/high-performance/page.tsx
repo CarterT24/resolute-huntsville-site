@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/site-seo";
 import { PageHero, SiteShell } from "@/components/site-shell";
 
 export default function HighPerformancePage() {
@@ -31,4 +32,4 @@ export default function HighPerformancePage() {
   );
 }
 
-export const metadata = { title: "High-Performance Home Building", description: "Better air sealing, insulation, and moisture control for homes that are more comfortable, durable, and efficient." };
+export const metadata = pageMetadata("/high-performance");

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ReactNode, useState } from "react";
+import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_DISPLAY } from "@/lib/site-seo";
 
 const navItems = [
   { href: "/custom-homes", label: "Custom Homes" },
@@ -41,7 +42,9 @@ export function SiteShell({ children }: { children: ReactNode }) {
             <button
               onClick={() => setMenuOpen(!menuOpen)}
               className="flex lg:hidden flex-col justify-center items-center w-10 h-10 rounded-full bg-[#1f1a17] gap-1.5"
+              type="button"
               aria-label="Toggle menu"
+              aria-expanded={menuOpen}
             >
               <span className={`block w-4 h-0.5 bg-white transition-all duration-300 ${menuOpen ? "rotate-45 translate-y-2" : ""}`} />
               <span className={`block w-4 h-0.5 bg-white transition-all duration-300 ${menuOpen ? "opacity-0" : ""}`} />
@@ -84,8 +87,8 @@ export function SiteShell({ children }: { children: ReactNode }) {
           </div>
           <div className="space-y-1 text-left md:text-right">
             <p>Huntsville, Alabama</p>
-            <p>resolutehomeshsv@gmail.com</p>
-            <p>(256) 384-5652</p>
+            <p><a href={`mailto:${CONTACT_EMAIL}`} className="hover:underline focus-visible:underline">{CONTACT_EMAIL}</a></p>
+            <p><a href={`tel:${CONTACT_PHONE}`} className="hover:underline focus-visible:underline">{CONTACT_PHONE_DISPLAY}</a></p>
           </div>
         </div>
       </footer>
