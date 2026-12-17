@@ -1,6 +1,8 @@
 import { pageMetadata } from "@/lib/site-seo";
 import Image from "next/image";
 import { PageHero, SiteShell } from "@/components/site-shell";
+import { ProjectCard } from "@/components/project-gallery";
+import { espalierDriveCard, shadyLane } from "@/lib/project-gallery";
 
 export default function CustomHomesPage() {
   return (
@@ -32,23 +34,12 @@ export default function CustomHomesPage() {
           </section>
         </div>
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-3">
-          <div className="overflow-hidden rounded-[1.75rem] border border-[#e6dac9] bg-white shadow-[0_20px_50px_rgba(60,41,19,0.06)]">
-            <div className="relative aspect-[4/3]">
-              <Image src="/images/espalier-kitchen.jpg" alt="Custom kitchen interior" fill className="object-cover" />
-            </div>
+        <section className="mt-16">
+          <h2 className="mb-8 text-3xl font-semibold tracking-tight text-[#1f1a17] sm:text-4xl">Explore our custom homes</h2>
+          <div className="grid gap-8 sm:grid-cols-2">
+            {[espalierDriveCard, shadyLane].map((project) => <ProjectCard key={project.href} project={project} />)}
           </div>
-          <div className="overflow-hidden rounded-[1.75rem] border border-[#e6dac9] bg-white shadow-[0_20px_50px_rgba(60,41,19,0.06)]">
-            <div className="relative aspect-[4/3]">
-              <Image src="/images/espalier-bath.jpg" alt="Luxury bathroom interior" fill className="object-cover" />
-            </div>
-          </div>
-          <div className="overflow-hidden rounded-[1.75rem] border border-[#e6dac9] bg-white shadow-[0_20px_50px_rgba(60,41,19,0.06)]">
-            <div className="relative aspect-[4/3]">
-              <Image src="/images/shady-kitchen.jpg" alt="Kitchen by Resolute Homes" fill className="object-cover" />
-            </div>
-          </div>
-        </div>
+        </section>
 
         <div className="mt-12 rounded-[1.75rem] border border-[#e6dac9] bg-[#fcfaf6] p-8">
           <p className="text-sm font-semibold uppercase tracking-[0.24em] text-[#8c6a43]">What to expect</p>

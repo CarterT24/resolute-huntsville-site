@@ -17,6 +17,8 @@ export interface ProjectGallery {
   progressPhotos?: ProjectPhoto[];
 }
 
+export type ProjectCardInfo = Pick<ProjectGallery, "href" | "name" | "category" | "summary" | "cover">;
+
 function photo(directory: string, filename: string, alt: string, portrait = false): ProjectPhoto {
   return {
     src: `/images/projects/${directory}/${filename}`,
@@ -25,6 +27,40 @@ function photo(directory: string, filename: string, alt: string, portrait = fals
     height: portrait ? 1900 : 1425,
   };
 }
+
+export const espalierDriveCard: ProjectCardInfo = {
+  href: "/projects/espalier-drive",
+  name: "Espalier Drive",
+  category: "Custom homes",
+  summary: "A white farmhouse with a welcoming covered porch, distinctive timber details, and refined interiors.",
+  cover: {
+    src: "/images/espalier-hero.jpg",
+    alt: "Finished white farmhouse at Espalier Drive with covered front porch and black windows",
+    width: 4032,
+    height: 3024,
+  },
+};
+
+export const shadyLane: ProjectGallery = {
+  href: "/projects/shady-lane",
+  name: "Shady Lane (Clark Custom)",
+  category: "Custom homes",
+  summary: "A custom home with a basement, showcasing finished interior details and the construction process from the foundation through the exterior.",
+  title: "Shady Lane — Clark Custom.",
+  description: "Take a closer look at this custom home with a basement, from foundation and framing work to the finished kitchen and tiled shower.",
+  cover: photo("shady-lane", "kitchen-wide.jpg", "Shady Lane custom home's finished kitchen with white cabinetry, island, pendant lighting, and wood flooring"),
+  photos: [
+    photo("shady-lane", "kitchen-island.jpg", "Shady Lane custom kitchen with centered island and pendant lights"),
+    photo("shady-lane", "tile-shower.jpg", "Finished tiled walk-in shower at the Clark custom home", true),
+  ],
+  progressPhotos: [
+    photo("shady-lane", "basement-foundation-preparation.jpg", "Basement foundation preparation with wall forms and reinforcing material at Shady Lane"),
+    photo("shady-lane", "concrete-placement.jpg", "Concrete placement at the basement foundation using a pump truck"),
+    photo("shady-lane", "framed-rear-elevation.jpg", "Rear elevation of the Shady Lane custom home during construction"),
+    photo("shady-lane", "framed-front-elevation.jpg", "Framed front elevation of the Clark custom home during construction"),
+    photo("shady-lane", "roof-and-rear-elevation.jpg", "Two-story rear elevation with roofing and wall sheathing during construction"),
+  ],
+};
 
 export const kitchenRemodels: ProjectGallery = {
   href: "/projects/kitchen-remodels",

@@ -163,7 +163,7 @@ export default function Home() {
           <div className="grid gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:items-center">
             <div className="overflow-hidden rounded-[2rem] bg-white shadow-[0_25px_70px_rgba(54,37,20,0.10)]">
               <div className="relative aspect-[5/4]">
-                <Image src="/images/shady-kitchen.jpg" alt="Kitchen remodel and custom detail by Resolute Homes" fill className="object-cover" />
+                <Image src="/images/projects/shady-lane/kitchen-wide.jpg" alt="Custom kitchen at Shady Lane, the Clark custom home by Resolute Homes" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
               </div>
             </div>
             <div>

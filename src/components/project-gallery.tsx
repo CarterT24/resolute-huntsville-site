@@ -1,17 +1,17 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { ProjectGallery, ProjectPhoto } from "@/lib/project-gallery";
+import type { ProjectCardInfo, ProjectGallery, ProjectPhoto } from "@/lib/project-gallery";
 import { PageHero, SiteShell } from "@/components/site-shell";
 
-export function ProjectCard({ project }: { project: ProjectGallery }) {
+export function ProjectCard({ project }: { project: ProjectCardInfo }) {
   return (
     <article className="flex flex-col overflow-hidden rounded-[2rem] bg-white shadow-[0_25px_70px_rgba(54,37,20,0.10)]">
       <Link href={project.href} aria-label={`View ${project.name}`} className="relative block aspect-[5/4] overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px]">
-        <Image src={project.cover.src} alt={project.cover.alt} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition duration-300 hover:scale-[1.02]" />
+        <Image src={project.cover.src} alt={project.cover.alt} fill sizes="(min-width: 1280px) 575px, (min-width: 640px) 50vw, 100vw" className="object-cover transition duration-300 hover:scale-[1.02]" />
       </Link>
       <div className="flex flex-1 flex-col p-7">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8c6a43]">{project.category}</p>
-        <h2 className="mt-3 text-2xl font-semibold text-[#1f1a17]">{project.name}</h2>
+        <h3 className="mt-3 text-2xl font-semibold text-[#1f1a17]">{project.name}</h3>
         <p className="mt-4 flex-1 text-base leading-7 text-[#5b5148]">{project.summary}</p>
         <Link href={project.href} className="mt-6 inline-flex text-sm font-semibold text-[#8c6a43] transition hover:text-[#5f4528] focus-visible:underline">View project →</Link>
       </div>
@@ -21,10 +21,10 @@ export function ProjectCard({ project }: { project: ProjectGallery }) {
 
 function GalleryGrid({ photos }: { photos: ProjectPhoto[] }) {
   return (
-    <div className="grid items-start gap-6 sm:grid-cols-2 xl:grid-cols-3">
+    <div className={`grid items-start gap-6 ${photos.length === 1 ? "max-w-xl" : photos.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-2 xl:grid-cols-3"}`}>
       {photos.map((photo) => (
         <a href={photo.src} key={photo.src} target="_blank" rel="noopener noreferrer" aria-label={`View larger photo: ${photo.alt}`} className="block overflow-hidden rounded-[1.5rem] bg-white shadow-[0_18px_48px_rgba(54,37,20,0.08)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
-          <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes="(min-width: 1280px) 33vw, (min-width: 640px) 50vw, 100vw" className="h-auto w-full transition duration-300 hover:scale-[1.02]" />
+          <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes={photos.length > 2 ? "(min-width: 1280px) 33vw, (min-width: 640px) 50vw, 100vw" : "(min-width: 1280px) 575px, (min-width: 640px) 50vw, 100vw"} className="h-auto w-full transition duration-300 hover:scale-[1.02]" />
         </a>
       ))}
     </div>

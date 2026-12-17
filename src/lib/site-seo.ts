@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ProjectPhoto } from "@/lib/project-gallery";
 
 export const SITE_URL = "https://www.resolutehomeshsv.com";
 export const SITE_NAME = "Resolute Homes";
@@ -43,6 +44,10 @@ export const SITE_PAGES = {
     title: "Espalier Drive Project",
     description: "A custom home by Resolute Homes: exterior, kitchen, and bath photos.",
   },
+  "/projects/shady-lane": {
+    title: "Shady Lane (Clark Custom) Project",
+    description: "Explore the Shady Lane custom home with a basement by Resolute Homes, from foundation and framing to finished kitchen and bathroom details.",
+  },
   "/projects/kitchen-remodels": {
     title: "Kitchen Remodel Project Gallery",
     description: "Explore kitchen remodel photos from Resolute Homes, featuring updated cabinetry, islands, lighting, and finishes.",
@@ -63,10 +68,16 @@ export const SITE_PAGES = {
 
 export type SitePath = keyof typeof SITE_PAGES;
 
-export function pageMetadata(path: SitePath): Metadata {
+export function pageMetadata(path: SitePath, projectImage?: ProjectPhoto): Metadata {
   const { title, description } = SITE_PAGES[path];
   const url = new URL(path, SITE_URL).href;
   const fullTitle = `${title} | ${SITE_NAME}`;
+  const image = projectImage ? {
+    url: new URL(projectImage.src, SITE_URL).href,
+    width: projectImage.width,
+    height: projectImage.height,
+    alt: projectImage.alt,
+  } : shareImage;
 
   return {
     title: { absolute: fullTitle },
@@ -79,13 +90,13 @@ export function pageMetadata(path: SitePath): Metadata {
       siteName: SITE_NAME,
       locale: "en_US",
       type: "website",
-      images: [shareImage],
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: [{ url: shareImage.url, alt: shareImage.alt }],
+      images: [{ url: image.url, alt: image.alt }],
     },
   };
 }
