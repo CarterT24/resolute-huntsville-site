@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { AnalyticsPreferencesButton } from "@/components/analytics";
 import { ReactNode, useState } from "react";
 import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_DISPLAY } from "@/lib/site-seo";
 
@@ -90,10 +89,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
             <p>Huntsville, Alabama</p>
             <p><a href={`mailto:${CONTACT_EMAIL}`} className="hover:underline focus-visible:underline">{CONTACT_EMAIL}</a></p>
             <p><a href={`tel:${CONTACT_PHONE}`} className="hover:underline focus-visible:underline">{CONTACT_PHONE_DISPLAY}</a></p>
-            <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 md:justify-end">
-              <Link href="/privacy" className="underline underline-offset-4 hover:text-[#1f1a17]">Privacy policy</Link>
-              <AnalyticsPreferencesButton />
-            </div>
+            <p className="mt-3 text-xs">We use cookieless website analytics. <Link href="/privacy" className="underline underline-offset-4 hover:text-[#1f1a17]">Privacy policy</Link></p>
           </div>
         </div>
       </footer>

@@ -10,7 +10,7 @@ export default function PrivacyPage() {
       <PageHero
         eyebrow="Privacy"
         title="Privacy policy"
-        body="How Resolute Homes handles information submitted through our website and optional website analytics."
+        body="How Resolute Homes handles information submitted through our website and cookieless website analytics."
       />
       <main className="mx-auto max-w-3xl space-y-8 px-6 py-16 text-base leading-7 text-[#5b5148] lg:py-20">
         <p className="text-sm">Effective December 17, 2026.</p>
@@ -20,9 +20,9 @@ export default function PrivacyPage() {
         </section>
         <section className="space-y-3">
           <h2 className="text-2xl font-semibold text-[#1f1a17]">Website analytics</h2>
-          <p>With your permission, we use Google Analytics and its cookies to understand website traffic and usage, including pages visited, traffic sources, device and browser information, and interactions with the website such as successful consultation requests and phone or email link clicks. Our custom analytics events do not include your name, email address, phone number, or contact form message.</p>
-          <p>Learn more about <a href="https://policies.google.com/technologies/partner-sites" className="underline underline-offset-4" target="_blank" rel="noopener noreferrer">how Google collects and processes information from sites that use its services</a>.</p>
-          <p>You may decline analytics or change your preference at any time. We store your analytics choice in your browser so the site can remember it. Declining analytics does not affect your ability to browse the website or contact us.</p>
+          <p>We use Umami, a privacy-focused website analytics service that does not use tracking cookies. It helps us understand website traffic and usage, including pages visited, traffic sources, approximate location, device and browser information, and interactions such as successful consultation requests and phone or email link clicks. Our custom analytics events do not include your name, email address, phone number, or contact form message.</p>
+          <p>Learn more about <a href="https://docs.umami.is/docs/faq" className="underline underline-offset-4" target="_blank" rel="noopener noreferrer">what Umami collects</a>.</p>
+          <p>We respect supported browser privacy signals and you can disable website analytics below. Your choice is stored in your browser. Disabling analytics does not affect your ability to browse the website or contact us.</p>
           <AnalyticsPreferencesButton />
         </section>
         <section className="space-y-3">

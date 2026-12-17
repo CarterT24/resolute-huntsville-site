@@ -1,121 +1,104 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import * as api from "../src/lib/analytics.ts";
 
-let instance = 0;
-async function setup({ hostname = "www.resolutehomeshsv.com", savedChoice, blockStorage = false } = {}) {
-  const scripts = [];
-  const cookieWrites = [];
+function setup({ hostname = "www.resolutehomeshsv.com", oldChoice, disabled, dnt, gpc, blockStorage = false } = {}) {
   const storage = new Map();
-  if (savedChoice) storage.set("resolute-homes.analytics-consent", savedChoice);
+  const events = [];
+  const cookieWrites = [];
+  if (oldChoice) storage.set("resolute-homes.analytics-consent", oldChoice);
+  if (disabled) storage.set("umami.disabled", "1");
   globalThis.window = Object.assign(new EventTarget(), {
     location: { hostname },
+    navigator: { doNotTrack: dnt, globalPrivacyControl: gpc },
     localStorage: {
       getItem: (key) => {
-        if (blockStorage) throw new Error("Storage blocked");
+        if (blockStorage) throw new Error("Storage unavailable");
         return storage.get(key) ?? null;
       },
       setItem: (key, value) => {
-        if (blockStorage) throw new Error("Storage blocked");
+        if (blockStorage) throw new Error("Storage unavailable");
         storage.set(key, value);
       },
+      removeItem: (key) => storage.delete(key),
     },
+    umami: { track: (...args) => events.push(args) },
   });
   globalThis.document = {
     get cookie() { return "_ga=abc; _ga_TJVKH2LLRH=xyz; unrelated_cookie=123"; },
     set cookie(value) { cookieWrites.push(value); },
-    createElement: (tagName) => ({ tagName }),
-    head: { appendChild: (script) => scripts.push(script) },
   };
-  const api = await import(`../src/lib/analytics.ts?instance=${instance++}`);
-  return {
-    api,
-    scripts,
-    storage,
-    cookieWrites,
-    commands: () => (window.dataLayer ?? []).map((args) => Array.from(args)),
-  };
+  return { storage, events, cookieWrites };
 }
 
-test("no analytics script or event before consent, including after declining", async () => {
-  const { api, scripts, commands } = await setup();
-  assert.equal(api.getAnalyticsChoice(), "unset");
-  api.trackAnalyticsEvent("generate_lead");
-  api.setAnalyticsChoice("denied");
-  api.trackAnalyticsEvent("phone_click");
-  assert.equal(scripts.length, 0);
-  assert.equal(commands().length, 0);
-  assert.equal(window["ga-disable-G-TJVKH2LLRH"], true);
+test("uses the correct cookieless tracker and domain configuration", () => {
+  assert.equal(api.UMAMI_WEBSITE_ID, "f97f1fe1-931e-49d3-8ab5-7ac09d3eb588");
+  assert.equal(api.UMAMI_SCRIPT_URL, "https://cloud.umami.is/script.js");
+  assert.equal(api.ANALYTICS_DOMAINS, "resolutehomeshsv.com,www.resolutehomeshsv.com");
 });
 
-test("consent loads a single tag and only fixed non-personal events", async () => {
-  const { api, scripts, commands } = await setup();
-  api.setAnalyticsChoice("granted");
-  api.syncAnalyticsConsent("granted");
-  assert.equal(scripts.length, 1);
-  assert.equal(scripts[0].src, "https://www.googletagmanager.com/gtag/js?id=G-TJVKH2LLRH");
-  assert.equal(commands()[0][0], "consent");
-  assert.equal(commands()[1][2].analytics_storage, "granted");
-  assert.equal(commands()[1][2].ad_user_data, "denied");
-  assert.equal(commands()[1][2].ad_personalization, "denied");
-  assert.equal(commands()[3][1], "G-TJVKH2LLRH");
+test("new visitors with no opt-out are measured without a prompt; events contain only fixed names", () => {
+  const { events, storage } = setup();
+  assert.equal(api.getAnalyticsPreference(), "enabled");
+  assert.equal(api.canTrackAnalytics(), true);
   for (const event of ["generate_lead", "phone_click", "email_click"]) api.trackAnalyticsEvent(event);
-  assert.deepEqual(commands().filter(([command]) => command === "event"), [
-    ["event", "generate_lead"],
-    ["event", "phone_click"],
-    ["event", "email_click"],
-  ]);
+  assert.deepEqual(events, [["generate_lead"], ["phone_click"], ["email_click"]]);
+  assert.equal(storage.size, 0);
 });
 
-test("withdrawing consent disables the tag, clears analytics cookies, and stops custom events", async () => {
-  const { api, scripts, commands, cookieWrites } = await setup();
-  api.setAnalyticsChoice("granted");
+test("existing Google Analytics declined preference remains respected", () => {
+  const { events } = setup({ oldChoice: "denied" });
+  assert.equal(api.canTrackAnalytics(), false);
   api.trackAnalyticsEvent("generate_lead");
-  api.setAnalyticsChoice("denied");
-  api.trackAnalyticsEvent("generate_lead");
-  assert.equal(window["ga-disable-G-TJVKH2LLRH"], true);
-  assert.equal(commands().filter(([command]) => command === "event").length, 1);
+  assert.deepEqual(events, []);
+});
+
+test("visitor can disable tracking from the privacy policy and later re-enable it", () => {
+  const { storage, events } = setup();
+  assert.equal(api.setAnalyticsOptOut(true), true);
+  assert.equal(storage.get("umami.disabled"), "1");
+  assert.equal(api.canTrackAnalytics(), false);
+  api.trackAnalyticsEvent("phone_click");
+  assert.equal(events.length, 0);
+  assert.equal(api.setAnalyticsOptOut(false), true);
+  assert.equal(storage.has("umami.disabled"), false);
+  assert.equal(api.canTrackAnalytics(), true);
+  api.trackAnalyticsEvent("email_click");
+  assert.deepEqual(events, [["email_click"]]);
+});
+
+test("advanced browser privacy signals and blocked storage stop analytics", () => {
+  for (const options of [{ dnt: "1" }, { gpc: true }, { blockStorage: true }, { disabled: true }]) {
+    const { events } = setup(options);
+    assert.equal(api.canTrackAnalytics(), false);
+    api.trackAnalyticsEvent("phone_click");
+    assert.deepEqual(events, []);
+  }
+});
+
+test("does not collect preview or local traffic", () => {
+  for (const hostname of ["localhost", "resolute-homes.vercel.app"]) {
+    const { events } = setup({ hostname });
+    assert.equal(api.canTrackAnalytics(), false);
+    api.trackAnalyticsEvent("generate_lead");
+    assert.deepEqual(events, []);
+  }
+});
+
+test("legacy analytics cookies are removed without deleting unrelated cookies", () => {
+  const { cookieWrites } = setup();
+  api.clearLegacyGoogleCookies();
   assert(cookieWrites.some((entry) => entry.startsWith("_ga=;")));
   assert(cookieWrites.some((entry) => entry.startsWith("_ga_TJVKH2LLRH=;")));
   assert(cookieWrites.every((entry) => !entry.startsWith("unrelated_cookie")));
-  api.setAnalyticsChoice("granted");
-  api.trackAnalyticsEvent("email_click");
-  assert.equal(scripts.length, 1);
-  assert.equal(window["ga-disable-G-TJVKH2LLRH"], false);
-  assert.equal(commands().filter(([command]) => command === "event").length, 2);
 });
 
-test("saved consent restores once; clearing the preference disables collection", async () => {
-  const { api, scripts, storage, commands } = await setup({ savedChoice: "granted" });
-  api.syncAnalyticsConsent(api.getAnalyticsChoice());
-  assert.equal(scripts.length, 1);
-  storage.clear();
-  api.syncAnalyticsConsent(api.getAnalyticsChoice());
-  assert.equal(window["ga-disable-G-TJVKH2LLRH"], true);
-  api.trackAnalyticsEvent("generate_lead");
-  assert.equal(commands().filter(([command]) => command === "event").length, 0);
-});
-
-test("analytics is not sent from preview or local hosts", async () => {
-  const { api, scripts, commands } = await setup({ hostname: "localhost" });
-  api.setAnalyticsChoice("granted");
-  api.trackAnalyticsEvent("generate_lead");
-  assert.equal(scripts.length, 0);
-  assert.equal(commands().length, 0);
-});
-
-test("blocked browser storage still respects an explicit preference", async () => {
-  const { api, scripts, commands } = await setup({ blockStorage: true });
-  api.setAnalyticsChoice("granted");
-  assert.equal(api.getAnalyticsChoice(), "granted");
-  assert.equal(scripts.length, 1);
-  api.setAnalyticsChoice("denied");
-  api.trackAnalyticsEvent("phone_click");
-  assert.equal(commands().filter(([command]) => command === "event").length, 0);
-});
-
-test("a blocked or failing analytics library cannot interfere with a contact action", async () => {
-  const { api } = await setup({ savedChoice: "granted" });
-  api.syncAnalyticsConsent("granted");
-  window.gtag = () => { throw new Error("Simulated analytics failure"); };
+test("blocked or failed tracking cannot break the contact form", () => {
+  setup();
+  window.umami = undefined;
+  assert.doesNotThrow(() => api.trackAnalyticsEvent("generate_lead"));
+  window.umami = { track: () => { throw new Error("Tracker failure"); } };
+  assert.doesNotThrow(() => api.trackAnalyticsEvent("generate_lead"));
+  window.umami = { track: () => Promise.reject(new Error("Network failure")) };
   assert.doesNotThrow(() => api.trackAnalyticsEvent("generate_lead"));
 });

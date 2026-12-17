@@ -70,7 +70,7 @@ export const SITE_PAGES = {
   },
   "/privacy": {
     title: "Privacy Policy",
-    description: "How Resolute Homes uses contact information and optional website analytics.",
+    description: "How Resolute Homes uses contact information and cookieless website analytics.",
   },
 } as const;
 
