@@ -1,5 +1,7 @@
 import { pageMetadata } from "@/lib/site-seo";
 import { PageHero, SiteShell } from "@/components/site-shell";
+import { ProjectCard } from "@/components/project-gallery";
+import { bathroomRemodels, kitchenRemodels } from "@/lib/project-gallery";
 
 export default function RemodelsPage() {
   return (
@@ -30,6 +32,12 @@ export default function RemodelsPage() {
             </ul>
           </section>
         </div>
+        <section className="mt-16">
+          <h2 className="mb-8 text-3xl font-semibold tracking-tight text-[#1f1a17] sm:text-4xl">Explore our remodel work</h2>
+          <div className="grid gap-8 sm:grid-cols-2">
+            {[kitchenRemodels, bathroomRemodels].map((project) => <ProjectCard key={project.href} project={project} />)}
+          </div>
+        </section>
       </main>
     </SiteShell>
   );

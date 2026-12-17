@@ -43,6 +43,14 @@ export const SITE_PAGES = {
     title: "Espalier Drive Project",
     description: "A custom home by Resolute Homes: exterior, kitchen, and bath photos.",
   },
+  "/projects/kitchen-remodels": {
+    title: "Kitchen Remodel Project Gallery",
+    description: "Explore kitchen remodel photos from Resolute Homes, featuring updated cabinetry, islands, lighting, and finishes.",
+  },
+  "/projects/bathroom-remodels": {
+    title: "Bathroom Remodel Project Gallery",
+    description: "Explore bathroom remodel photos from Resolute Homes, featuring freestanding tubs, tile showers, and work in progress.",
+  },
   "/about": {
     title: "About",
     description: "Resolute Homes is a custom home builder and remodeler serving Huntsville, Alabama.",
