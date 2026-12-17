@@ -25,6 +25,7 @@ function GalleryGrid({ photos }: { photos: ProjectPhoto[] }) {
       {photos.map((photo) => (
         <a href={photo.src} key={photo.src} target="_blank" rel="noopener noreferrer" aria-label={`View larger photo: ${photo.alt}`} className="block overflow-hidden rounded-[1.5rem] bg-white shadow-[0_18px_48px_rgba(54,37,20,0.08)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
           <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes={photos.length > 2 ? "(min-width: 1280px) 33vw, (min-width: 640px) 50vw, 100vw" : "(min-width: 1280px) 575px, (min-width: 640px) 50vw, 100vw"} className="h-auto w-full transition duration-300 hover:scale-[1.02]" />
+          {photo.caption && <p className="relative bg-white px-5 py-4 text-sm font-medium text-[#5b5148]">{photo.caption}</p>}
         </a>
       ))}
     </div>

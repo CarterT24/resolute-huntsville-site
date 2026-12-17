@@ -3,6 +3,7 @@ export interface ProjectPhoto {
   alt: string;
   width: number;
   height: number;
+  caption?: string;
 }
 
 export interface ProjectGallery {
@@ -75,10 +76,23 @@ export const kitchenRemodels: ProjectGallery = {
     photo("kitchen-remodel", "white-cabinet-kitchen.jpg", "Remodeled kitchen with pale cabinetry, a center island, and three pendant lights"),
     photo("kitchen-remodel", "island-and-appliances.jpg", "Kitchen island with built-in microwave, stone counter, and pendant lighting", true),
     photo("kitchen-remodel", "cabinetry-and-counters.jpg", "Kitchen cabinetry, cooktop, and contrasting stone counters", true),
-    photo("kitchen-remodel", "dark-island-and-pendants.jpg", "Updated kitchen with a dark island, light countertops, white cabinetry, and glass pendant lights", true, 1536),
+    {
+      ...photo("kitchen-remodel", "dark-island-and-pendants.jpg", "Updated kitchen with a dark island, light countertops, white cabinetry, and glass pendant lights", true, 1536),
+      caption: "After the kitchen update",
+    },
   ],
   progressPhotos: [
-    photo("kitchen-remodel", "cabinet-installation.jpg", "Kitchen remodel during installation of white shaker cabinets and the contrasting island, before countertops were installed", false, 1536),
+    {
+      src: "/images/projects/kitchen-remodel/before-renovation.jpg",
+      alt: "Kitchen before renovation with original white cabinets, tile flooring, and a dark countertop on the island",
+      width: 710,
+      height: 476,
+      caption: "Before renovation · Original listing photo",
+    },
+    {
+      ...photo("kitchen-remodel", "cabinet-installation.jpg", "Kitchen remodel during installation of white shaker cabinets and the contrasting island, before countertops were installed", false, 1536),
+      caption: "During renovation · Cabinet installation",
+    },
   ],
 };
 
