@@ -18,6 +18,10 @@ export const metadata: Metadata = {
   title: { default: `${SITE_PAGES["/"].title} | ${SITE_NAME}`, template: `%s | ${SITE_NAME}` },
   description: SITE_PAGES["/"].description,
   applicationName: SITE_NAME,
+  icons: {
+    icon: [{ url: "/favicon-192.png", type: "image/png", sizes: "192x192" }],
+    apple: [{ url: "/apple-touch-icon.png", type: "image/png", sizes: "180x180" }],
+  },
   verification: { google: "6XVuxf-fpxwQMoI0BLn6HecBqeKTE06A8cWpGfv2kos" },
 };
 
