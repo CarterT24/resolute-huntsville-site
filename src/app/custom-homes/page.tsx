@@ -1,5 +1,6 @@
 import { pageMetadata } from "@/lib/site-seo";
 import Image from "next/image";
+import Link from "next/link";
 import { PageHero, SiteShell } from "@/components/site-shell";
 import { ProjectCard } from "@/components/project-gallery";
 import { espalierDriveCard, shadyLane } from "@/lib/project-gallery";
@@ -9,8 +10,8 @@ export default function CustomHomesPage() {
     <SiteShell>
       <PageHero
         eyebrow="Custom Homes"
-        title="Custom homes built with clarity, craftsmanship, and long-term value."
-        body="We build custom homes for Huntsville clients who want more than a standard plan. Our goal is to create homes that reflect the way you live while delivering the quality, comfort, and durability that matter for years to come."
+        title="Custom homes in Huntsville, built around the way you live."
+        body="Planning a custom home in Huntsville, Madison, or North Alabama? Our goal is to create a home that reflects your priorities, your property, and the quality, comfort, and durability that matter for years to come."
       />
       <main className="mx-auto max-w-7xl px-6 py-20 lg:px-10">
         <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:items-start">
@@ -28,11 +29,24 @@ export default function CustomHomesPage() {
                 src="/images/espalier-rear.jpg"
                 alt="Rear exterior of a custom home by Resolute Homes"
                 fill
+                sizes="(min-width: 1024px) 50vw, 100vw"
                 className="object-cover"
               />
             </div>
           </section>
         </div>
+
+        <section className="mt-16 rounded-[1.75rem] border border-[#e6dac9] bg-[#fcfaf6] p-8 sm:p-10">
+          <h2 className="text-3xl font-semibold tracking-tight text-[#1f1a17] sm:text-4xl">Build a custom home on your land</h2>
+          <div className="mt-5 max-w-3xl space-y-4 text-base leading-7 text-[#5b5148] sm:text-lg">
+            <p>Whether you already own a lot or are still exploring property in the Huntsville area, the homesite is a key part of planning a custom build. Access, slope, utility availability, drainage, and the relationship between the house and the land can all shape the design and budget.</p>
+            <p>Bring existing house plans if you have them, or begin with your priorities. We can discuss the intended space, floor plan, construction scope, and high-performance goals before moving into detailed planning.</p>
+          </div>
+          <div className="mt-7 flex flex-wrap gap-5 text-sm font-semibold">
+            <Link href="/contact" className="rounded-full bg-[#1f1a17] px-6 py-3 text-white transition hover:bg-[#342c27]">Schedule a Consultation</Link>
+            <Link href="/high-performance" className="self-center text-[#8c6a43] hover:underline">Explore high-performance building →</Link>
+          </div>
+        </section>
 
         <section className="mt-16">
           <h2 className="mb-8 text-3xl font-semibold tracking-tight text-[#1f1a17] sm:text-4xl">Explore our custom homes</h2>

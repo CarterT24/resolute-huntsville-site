@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { SiteShell } from "@/components/site-shell";
 import { businessStructuredData, pageMetadata } from "@/lib/site-seo";
+import { remodelServices } from "@/lib/remodel-services";
 
 export const metadata = pageMetadata("/");
 
@@ -149,6 +150,11 @@ export default function Home() {
                     <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#8c6a43]">Service</p>
                     <h3 className="mt-5 text-2xl font-semibold text-[#1f1a17]">{service.title}</h3>
                     <p className="mt-4 text-base leading-7 text-[#5b5148]">{service.body}</p>
+                    {service.href === "/remodels-additions" && (
+                      <ul className="mt-5 space-y-2 text-sm font-semibold text-[#8c6a43]">
+                        {remodelServices.map((item) => <li key={item.href}><Link href={item.href} className="hover:underline focus-visible:underline">{item.name} →</Link></li>)}
+                      </ul>
+                    )}
                   </div>
                   <Link href={service.href} className="mt-8 inline-flex text-sm font-semibold text-[#8c6a43] transition hover:text-[#5f4528]">
                     Learn more →

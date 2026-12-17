@@ -32,12 +32,15 @@ function GalleryGrid({ photos }: { photos: ProjectPhoto[] }) {
   );
 }
 
-export function ProjectGalleryPage({ project }: { project: ProjectGallery }) {
+export function ProjectGalleryPage({ project, relatedService }: { project: ProjectGallery; relatedService?: { href: string; name: string } }) {
   return (
     <SiteShell>
       <PageHero eyebrow={project.name} title={project.title} body={project.description} />
       <main className="mx-auto max-w-7xl px-6 py-12 lg:px-10 lg:py-16">
-        <Link href="/projects" className="inline-flex text-sm font-semibold text-[#8c6a43] hover:underline">← All projects</Link>
+        <nav className="flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-[#8c6a43]" aria-label="Project navigation">
+          <Link href="/projects" className="hover:underline">← All projects</Link>
+          {relatedService && <Link href={relatedService.href} className="hover:underline">Explore {relatedService.name} services →</Link>}
+        </nav>
         <a href={project.cover.src} target="_blank" rel="noopener noreferrer" aria-label={`View larger photo: ${project.cover.alt}`} className="relative mt-6 block aspect-[4/3] overflow-hidden rounded-[2rem] bg-white shadow-[0_25px_70px_rgba(54,37,20,0.10)] sm:aspect-[16/10]">
           <Image src={project.cover.src} alt={project.cover.alt} fill sizes="(min-width: 1280px) 1180px, 100vw" preload className="object-cover" />
         </a>

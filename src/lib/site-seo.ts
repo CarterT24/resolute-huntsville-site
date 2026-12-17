@@ -22,15 +22,27 @@ export const SITE_PAGES = {
   },
   "/custom-homes": {
     title: "Custom Homes in Huntsville, AL",
-    description: "Custom homes designed and built around the way you live, in Huntsville, Madison, and North Alabama.",
+    description: "Plan a custom home on your land in Huntsville, Madison, and North Alabama. Explore Resolute Homes' custom home projects and building process.",
   },
   "/remodels-additions": {
     title: "Home Remodels & Additions in Huntsville, AL",
     description: "Kitchen remodels, bathroom remodels, whole-home renovations, and additions in Huntsville and Madison.",
   },
+  "/kitchen-remodeling": {
+    title: "Kitchen Remodeling in Huntsville, AL",
+    description: "Plan a substantial kitchen remodel in Huntsville or Madison with Resolute Homes. Explore layouts, cabinetry, islands, and renovation project photos.",
+  },
+  "/bathroom-remodeling": {
+    title: "Bathroom Remodeling in Huntsville, AL",
+    description: "Plan a bathroom renovation in Huntsville or Madison, including walk-in showers, tile, vanities, and primary suite remodels. Explore project photos.",
+  },
+  "/home-additions": {
+    title: "Home Additions in Huntsville, AL",
+    description: "Explore home additions, sunrooms, primary suite expansions, and living-area additions with Resolute Homes in Huntsville and Madison, AL.",
+  },
   "/high-performance": {
-    title: "High-Performance Home Building",
-    description: "Better air sealing, insulation, and moisture control for homes that are more comfortable, durable, and efficient.",
+    title: "High-Performance Home Building in Huntsville, AL",
+    description: "Explore Resolute Homes' approach to air sealing, insulation, moisture management, and comfort in custom homes and renovations in Huntsville and Madison.",
   },
   "/process": {
     title: "Our Building Process",
@@ -129,6 +141,9 @@ export const businessStructuredData = {
     itemListElement: [
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Custom home building", url: `${SITE_URL}/custom-homes` } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Home remodels and additions", url: `${SITE_URL}/remodels-additions` } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Kitchen remodeling", url: `${SITE_URL}/kitchen-remodeling` } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Bathroom remodeling", url: `${SITE_URL}/bathroom-remodeling` } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Home additions", url: `${SITE_URL}/home-additions` } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "High-performance home building", url: `${SITE_URL}/high-performance` } },
     ],
   },
