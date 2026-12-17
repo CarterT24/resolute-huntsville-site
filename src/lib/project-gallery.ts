@@ -15,6 +15,7 @@ export interface ProjectGallery {
   cover: ProjectPhoto;
   photos: ProjectPhoto[];
   progressPhotos?: ProjectPhoto[];
+  additionalSections?: { title: string; description: string; photos: ProjectPhoto[] }[];
 }
 
 export type ProjectCardInfo = Pick<ProjectGallery, "href" | "name" | "category" | "summary" | "cover">;
@@ -76,6 +77,16 @@ export const kitchenRemodels: ProjectGallery = {
     photo("kitchen-remodel", "island-and-appliances.jpg", "Kitchen island with built-in microwave, stone counter, and pendant lighting", true),
     photo("kitchen-remodel", "cabinetry-and-counters.jpg", "Kitchen cabinetry, cooktop, and contrasting stone counters", true),
   ],
+  additionalSections: [
+    {
+      title: "Owner-performed renovation",
+      description: "A residential kitchen renovation performed by the owner of Resolute Homes, showing the updated island, countertops, backsplash, and lighting alongside an earlier cabinetry installation photo.",
+      photos: [
+        photo("kitchen-remodel", "owner-island-and-pendants.jpg", "Updated kitchen with a dark island, light countertops, white cabinetry, and glass pendant lights", true, 1536),
+        photo("kitchen-remodel", "owner-cabinet-installation.jpg", "Kitchen remodel during installation of white shaker cabinets and the contrasting island, before countertops were installed", false, 1536),
+      ],
+    },
+  ],
 };
 
 export const bathroomRemodels: ProjectGallery = {
@@ -92,8 +103,17 @@ export const bathroomRemodels: ProjectGallery = {
   progressPhotos: [
     photo("bathroom-remodel", "shower-waterproofing-progress.jpg", "Shower waterproofing installation during bathroom remodel construction", true),
   ],
+  additionalSections: [
+    {
+      title: "Owner-performed renovation",
+      description: "A residential bathroom renovated by the owner of Resolute Homes, featuring a double vanity, brass-tone fixtures, a glass-enclosed shower, and coordinated marble-look tile.",
+      photos: [
+        photo("bathroom-remodel", "owner-double-vanity.jpg", "Remodeled bathroom with a muted green double vanity, round mirrors, brass-tone fixtures, and a glass-enclosed shower", true, 1536),
+        photo("bathroom-remodel", "owner-tile-shower.jpg", "Close view of the renovated shower with marble-look tile, mosaic floor and recessed niche, and brass-tone fixtures", true, 1536),
+      ],
+    },
+  ],
 };
-
 
 export const sunroomAddition: ProjectGallery = {
   href: "/projects/sunroom-addition",
