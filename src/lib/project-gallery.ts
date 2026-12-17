@@ -8,7 +8,7 @@ export interface ProjectPhoto {
 export interface ProjectGallery {
   href: string;
   name: string;
-  category: "Custom homes" | "Remodels";
+  category: "Custom homes" | "Remodels" | "Additions";
   summary: string;
   title: string;
   description: string;
@@ -19,12 +19,12 @@ export interface ProjectGallery {
 
 export type ProjectCardInfo = Pick<ProjectGallery, "href" | "name" | "category" | "summary" | "cover">;
 
-function photo(directory: string, filename: string, alt: string, portrait = false): ProjectPhoto {
+function photo(directory: string, filename: string, alt: string, portrait = false, longSide = 1900): ProjectPhoto {
   return {
     src: `/images/projects/${directory}/${filename}`,
     alt,
-    width: portrait ? 1425 : 1900,
-    height: portrait ? 1900 : 1425,
+    width: portrait ? longSide * 3 / 4 : longSide,
+    height: portrait ? longSide : longSide * 3 / 4,
   };
 }
 
@@ -91,5 +91,23 @@ export const bathroomRemodels: ProjectGallery = {
   ],
   progressPhotos: [
     photo("bathroom-remodel", "shower-waterproofing-progress.jpg", "Shower waterproofing installation during bathroom remodel construction", true),
+  ],
+};
+
+
+export const sunroomAddition: ProjectGallery = {
+  href: "/projects/sunroom-addition",
+  name: "Sunroom Addition",
+  category: "Additions",
+  summary: "A look at the construction of a sunroom addition, from the raised masonry foundation to the roof framing and brick exterior.",
+  title: "A sunroom addition from the ground up.",
+  description: "Follow the construction of a sunroom addition, including the masonry foundation, concrete placement, framing, roofing, and brickwork that tie the new space into the existing home. These photos document the construction stages; finished project photography will be added when available.",
+  cover: photo("sunroom-addition", "exterior-progress.jpg", "Sunroom addition with a shingled roof and brick exterior during construction, before window installation", true, 1536),
+  photos: [],
+  progressPhotos: [
+    photo("sunroom-addition", "foundation-concrete.jpg", "Concrete placement over the raised masonry foundation of the sunroom addition", false, 1536),
+    photo("sunroom-addition", "roof-framing.jpg", "Framed walls and roof rafters tying the sunroom addition into the existing home", true, 1536),
+    photo("sunroom-addition", "wall-framing.jpg", "Another view of the sunroom wall framing and roof sheathing over the masonry foundation", true, 1536),
+    photo("sunroom-addition", "brickwork.jpg", "Brickwork underway on the sunroom addition with roof shingles installed", true, 1536),
   ],
 };

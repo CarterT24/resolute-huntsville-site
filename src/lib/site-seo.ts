@@ -38,7 +38,7 @@ export const SITE_PAGES = {
   },
   "/projects": {
     title: "Projects",
-    description: "Custom homes and remodels built by Resolute Homes.",
+    description: "Custom homes, remodels, and additions built by Resolute Homes.",
   },
   "/projects/espalier-drive": {
     title: "Espalier Drive Project",
@@ -55,6 +55,10 @@ export const SITE_PAGES = {
   "/projects/bathroom-remodels": {
     title: "Bathroom Remodel Project Gallery",
     description: "Explore bathroom remodel photos from Resolute Homes, featuring freestanding tubs, tile showers, and work in progress.",
+  },
+  "/projects/sunroom-addition": {
+    title: "Sunroom Addition Project",
+    description: "Explore construction photos of a Resolute Homes sunroom addition, from the masonry foundation to framing, roofing, and brickwork.",
   },
   "/about": {
     title: "About",
