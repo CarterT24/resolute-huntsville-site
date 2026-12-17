@@ -41,13 +41,6 @@ export function ProjectGalleryPage({ project }: { project: ProjectGallery }) {
           <Image src={project.cover.src} alt={project.cover.alt} fill sizes="(min-width: 1280px) 1180px, 100vw" preload className="object-cover" />
         </a>
         {project.photos.length > 0 && <section aria-label="Project photos" className="mt-10"><GalleryGrid photos={project.photos} /></section>}
-        {project.additionalSections?.map((section) => (
-          <section className="mt-16" key={section.title}>
-            <h2 className="mb-3 text-3xl font-semibold tracking-tight text-[#1f1a17]">{section.title}</h2>
-            <p className="mb-6 max-w-3xl text-base leading-7 text-[#5b5148]">{section.description}</p>
-            <GalleryGrid photos={section.photos} />
-          </section>
-        ))}
         {project.progressPhotos && project.progressPhotos.length > 0 && (
           <section className="mt-16">
             <h2 className="mb-6 text-3xl font-semibold tracking-tight text-[#1f1a17]">A look at the work in progress</h2>
