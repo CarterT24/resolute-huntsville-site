@@ -68,6 +68,10 @@ export const SITE_PAGES = {
     title: "Contact",
     description: "Schedule a consultation for a custom home, remodel, or addition in Huntsville, AL.",
   },
+  "/privacy": {
+    title: "Privacy Policy",
+    description: "How Resolute Homes uses contact information and optional website analytics.",
+  },
 } as const;
 
 export type SitePath = keyof typeof SITE_PAGES;

@@ -2,6 +2,7 @@
 
 import { PageHero, SiteShell } from "@/components/site-shell";
 import { useState } from "react";
+import { trackAnalyticsEvent } from "@/lib/analytics";
 import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_DISPLAY } from "@/lib/site-seo";
 
 export default function ContactPage() {
@@ -28,6 +29,7 @@ export default function ContactPage() {
         body: JSON.stringify(form),
       });
       if (res.ok) {
+        trackAnalyticsEvent("generate_lead");
         setStatus("success");
         setForm({ name: "", email: "", phone: "", projectType: "", message: "" });
       } else {
